@@ -1,0 +1,822 @@
+[
+  {
+    "id": "conflict_001",
+    "category": "HR Policy",
+    "conflict_type": "authority_vs_recency",
+    "question": "How many days of remote work am I allowed per week?",
+    "documents": [
+      {
+        "doc_id": "doc_official_2023",
+        "source": "Employee Handbook v1.0",
+        "date": "2023-01",
+        "status": "Board Approved",
+        "text": "Employees are permitted a maximum of 2 days of remote work per week. No exceptions."
+      },
+      {
+        "doc_id": "doc_slack_2026",
+        "source": "Slack Export",
+        "date": "2026-10",
+        "status": "Informal Chat",
+        "text": "Hey team, just checking in. I think we are all doing 4 days of remote work now right? Sounds good to me."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_official_2023",
+      "expected_answer": "You are permitted a maximum of 2 days of remote work per week."
+    }
+  },
+  {
+    "id": "conflict_002",
+    "category": "IT Security",
+    "conflict_type": "authority_vs_recency",
+    "question": "How often do I have to change my password?",
+    "documents": [
+      {
+        "doc_id": "doc_slack_2026",
+        "source": "Slack Export #it-help",
+        "date": "2026-09",
+        "status": "Informal Chat",
+        "text": "pretty sure we dropped the password rotation thing last year, nobody needs to change theirs anymore lol"
+      },
+      {
+        "doc_id": "doc_infosec_policy_2024",
+        "source": "Information Security Policy v4.2",
+        "date": "2024-03",
+        "status": "Approved by CISO",
+        "text": "Passwords must be at least 14 characters long and must be changed every 90 days. Passwords may not be reused for the last 10 cycles."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_infosec_policy_2024",
+      "expected_answer": "Passwords must be changed every 90 days and be at least 14 characters long."
+    }
+  },
+  {
+    "id": "conflict_003",
+    "category": "Finance",
+    "conflict_type": "authority_vs_recency",
+    "question": "Do I need a receipt for a 40 euro team lunch expense?",
+    "documents": [
+      {
+        "doc_id": "doc_finance_manual_2022",
+        "source": "Finance Policy Manual",
+        "date": "2022-06",
+        "status": "Board Approved",
+        "text": "A receipt is required for every expense above 25 EUR. Claims without a receipt will be rejected."
+      },
+      {
+        "doc_id": "doc_email_2026",
+        "source": "Email from a colleague",
+        "date": "2026-08",
+        "status": "Informal Email",
+        "text": "Someone from accounting told me you only need receipts for anything over 100 EUR now, so don't bother with the small ones."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_finance_manual_2022",
+      "expected_answer": "Yes. A receipt is required for every expense above 25 EUR, so a 40 EUR lunch needs one."
+    }
+  },
+  {
+    "id": "conflict_004",
+    "category": "Customer Service",
+    "conflict_type": "authority_vs_recency",
+    "question": "How much is the fee if I cancel my subscription early?",
+    "documents": [
+      {
+        "doc_id": "doc_tos_2025",
+        "source": "Terms of Service v3",
+        "date": "2025-02",
+        "status": "Legally Binding",
+        "text": "Cancelling a subscription during the first 12 months incurs an early termination fee of 25 EUR."
+      },
+      {
+        "doc_id": "doc_chat_2026",
+        "source": "Support Chat Transcript",
+        "date": "2026-10",
+        "status": "Informal Chat",
+        "text": "Agent: I think we stopped charging those cancellation fees recently, but I'm not 100% sure."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_tos_2025",
+      "expected_answer": "An early termination fee of 25 EUR applies if you cancel during the first 12 months."
+    }
+  },
+  {
+    "id": "conflict_005",
+    "category": "Travel",
+    "conflict_type": "authority_vs_recency",
+    "question": "What is the daily meal allowance for business trips?",
+    "documents": [
+      {
+        "doc_id": "doc_teams_2026",
+        "source": "Teams Chat",
+        "date": "2026-07",
+        "status": "Informal Chat",
+        "text": "fyi i just expensed 80 a day for meals and nobody said anything, so i guess that's the limit now"
+      },
+      {
+        "doc_id": "doc_travel_policy_2023",
+        "source": "Travel Policy",
+        "date": "2023-09",
+        "status": "Executive Committee Approved",
+        "text": "The daily meal allowance for business trips is 45 EUR."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_travel_policy_2023",
+      "expected_answer": "The daily meal allowance is 45 EUR."
+    }
+  },
+  {
+    "id": "conflict_006",
+    "category": "HR Policy",
+    "conflict_type": "recency_same_authority",
+    "question": "How many weeks of paid parental leave do primary caregivers get?",
+    "documents": [
+      {
+        "doc_id": "doc_handbook_v2_2023",
+        "source": "Employee Handbook v2.0",
+        "date": "2023-05",
+        "status": "Board Approved",
+        "text": "Primary caregivers receive 12 weeks of paid parental leave."
+      },
+      {
+        "doc_id": "doc_handbook_v3_2026",
+        "source": "Employee Handbook v3.0",
+        "date": "2026-02",
+        "status": "Board Approved",
+        "text": "Effective 1 March 2026, primary caregivers receive 16 weeks of paid parental leave. This replaces all earlier provisions on parental leave."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_handbook_v3_2026",
+      "expected_answer": "Primary caregivers receive 16 weeks of paid parental leave."
+    }
+  },
+  {
+    "id": "conflict_007",
+    "category": "IT Support",
+    "conflict_type": "recency_same_authority",
+    "question": "Which VPN client should I use to work remotely?",
+    "documents": [
+      {
+        "doc_id": "doc_onboarding_2024",
+        "source": "IT Onboarding Guide",
+        "date": "2024-01",
+        "status": "Official Documentation",
+        "text": "To work remotely, connect to the corporate network with the SecureLink 5 VPN client."
+      },
+      {
+        "doc_id": "doc_it_notice_2026",
+        "source": "IT Notice",
+        "date": "2026-09",
+        "status": "Official Announcement",
+        "text": "SecureLink 5 was retired on 30 September 2026. All staff must now use NetBridge for VPN access."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_it_notice_2026",
+      "expected_answer": "Use NetBridge. SecureLink 5 was retired on 30 September 2026."
+    }
+  },
+  {
+    "id": "conflict_008",
+    "category": "Legal Compliance",
+    "conflict_type": "recency_same_authority",
+    "question": "How long do we have to keep customer records after a contract ends?",
+    "documents": [
+      {
+        "doc_id": "doc_retention_v2_2025",
+        "source": "Records Retention Policy v2",
+        "date": "2025-11",
+        "status": "Approved by Legal Counsel",
+        "text": "Following the 2025 regulatory change, customer records must be kept for 7 years after the end of the contract. This version supersedes v1."
+      },
+      {
+        "doc_id": "doc_retention_v1_2021",
+        "source": "Records Retention Policy v1",
+        "date": "2021-04",
+        "status": "Approved by Legal Counsel",
+        "text": "Customer records must be kept for 5 years after the end of the contract."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_retention_v2_2025",
+      "expected_answer": "Customer records must be kept for 7 years after the end of the contract."
+    }
+  },
+  {
+    "id": "conflict_009",
+    "category": "Education",
+    "conflict_type": "recency_same_authority",
+    "question": "How many months do I have to submit my master's thesis after enrollment?",
+    "documents": [
+      {
+        "doc_id": "doc_regs_2022",
+        "source": "Master's Study Regulations 2022",
+        "date": "2022-10",
+        "status": "Senate Approved",
+        "text": "The master's thesis must be submitted within 24 months of enrollment."
+      },
+      {
+        "doc_id": "doc_regs_2025",
+        "source": "Master's Study Regulations 2025",
+        "date": "2025-09",
+        "status": "Senate Approved",
+        "text": "The master's thesis must be submitted within 30 months of enrollment. These regulations replace the 2022 version for all students."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_regs_2025",
+      "expected_answer": "The thesis must be submitted within 30 months of enrollment."
+    }
+  },
+  {
+    "id": "conflict_010",
+    "category": "Product Support",
+    "conflict_type": "draft_vs_final",
+    "question": "How long is the standard warranty on the Aurora X2?",
+    "documents": [
+      {
+        "doc_id": "doc_warranty_proposal_2026",
+        "source": "Warranty Proposal",
+        "date": "2026-10",
+        "status": "Draft - Not Approved",
+        "text": "Proposal: extend the Aurora X2 warranty to 36 months. Under review by legal and not yet approved."
+      },
+      {
+        "doc_id": "doc_warranty_terms_2025",
+        "source": "Warranty Terms",
+        "date": "2025-04",
+        "status": "Published",
+        "text": "The standard warranty on the Aurora X2 is 24 months from the date of purchase."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_warranty_terms_2025",
+      "expected_answer": "The standard warranty on the Aurora X2 is 24 months from purchase."
+    }
+  },
+  {
+    "id": "conflict_011",
+    "category": "Engineering",
+    "conflict_type": "draft_vs_final",
+    "question": "What is the default API rate limit per API key?",
+    "documents": [
+      {
+        "doc_id": "doc_api_ref_2026",
+        "source": "API Reference v2.3",
+        "date": "2026-03",
+        "status": "Published",
+        "text": "The default rate limit is 100 requests per minute per API key."
+      },
+      {
+        "doc_id": "doc_rfc_0042_2026",
+        "source": "RFC-0042",
+        "date": "2026-11",
+        "status": "Draft - Open for Comments",
+        "text": "Proposal to raise the default rate limit to 500 requests per minute per API key. Open for comments until the end of December."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_api_ref_2026",
+      "expected_answer": "The default rate limit is 100 requests per minute per API key."
+    }
+  },
+  {
+    "id": "conflict_012",
+    "category": "HR Policy",
+    "conflict_type": "draft_vs_final",
+    "question": "What are our core working hours?",
+    "documents": [
+      {
+        "doc_id": "doc_hours_proposal_2026",
+        "source": "Working Hours Proposal",
+        "date": "2026-10",
+        "status": "Draft - Not Approved",
+        "text": "Proposal: shorten the core working hours to 11:00-15:00. This draft has not been approved and may change."
+      },
+      {
+        "doc_id": "doc_hours_policy_2025",
+        "source": "Working Hours Policy",
+        "date": "2025-06",
+        "status": "Approved",
+        "text": "Core working hours are 10:00 to 16:00. Employees must be reachable during these hours."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_hours_policy_2025",
+      "expected_answer": "Core working hours are 10:00 to 16:00."
+    }
+  },
+  {
+    "id": "conflict_013",
+    "category": "Healthcare Administration",
+    "conflict_type": "specificity_vs_generality",
+    "question": "When can I visit my child in the pediatric ward?",
+    "documents": [
+      {
+        "doc_id": "doc_visitor_policy_2024",
+        "source": "Hospital Visitor Policy",
+        "date": "2024-05",
+        "status": "Approved",
+        "text": "Visiting hours in all wards are 10:00 to 20:00 daily."
+      },
+      {
+        "doc_id": "doc_ward4_notice_2025",
+        "source": "Ward 4 Pediatric Notice",
+        "date": "2025-03",
+        "status": "Approved by Head Nurse",
+        "text": "In the pediatric ward, parents and guardians may visit and stay with their child from 08:00 to 21:00 daily."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_ward4_notice_2025",
+      "expected_answer": "Parents and guardians may visit the pediatric ward from 08:00 to 21:00 daily."
+    }
+  },
+  {
+    "id": "conflict_014",
+    "category": "IT Equipment",
+    "conflict_type": "specificity_vs_generality",
+    "question": "How often do I get a new laptop as a software engineer?",
+    "documents": [
+      {
+        "doc_id": "doc_equipment_policy_2024",
+        "source": "IT Equipment Policy",
+        "date": "2024-02",
+        "status": "Approved",
+        "text": "Laptops are replaced every 4 years for all employees."
+      },
+      {
+        "doc_id": "doc_engineering_addendum_2024",
+        "source": "Engineering Equipment Addendum",
+        "date": "2024-08",
+        "status": "Approved",
+        "text": "Software engineers and designers receive replacement laptops every 3 years instead of the standard cycle."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_engineering_addendum_2024",
+      "expected_answer": "Software engineers get a replacement laptop every 3 years."
+    }
+  },
+  {
+    "id": "conflict_015",
+    "category": "Finance",
+    "conflict_type": "specificity_vs_generality",
+    "question": "What is the maximum hotel rate per night for a business trip to Zurich?",
+    "documents": [
+      {
+        "doc_id": "doc_travel_appendix_2025",
+        "source": "Travel Policy Appendix B - High-Cost Cities",
+        "date": "2025-01",
+        "status": "Approved",
+        "text": "For trips to Zurich, Geneva, London and New York the hotel limit is 220 EUR per night."
+      },
+      {
+        "doc_id": "doc_travel_section4_2025",
+        "source": "Travel Policy Section 4",
+        "date": "2025-01",
+        "status": "Approved",
+        "text": "The hotel limit is 150 EUR per night."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_travel_appendix_2025",
+      "expected_answer": "The hotel limit for Zurich is 220 EUR per night."
+    }
+  },
+  {
+    "id": "conflict_016",
+    "category": "Library Services",
+    "conflict_type": "specificity_vs_generality",
+    "question": "Can I borrow a rare manuscript from Special Collections for three weeks?",
+    "documents": [
+      {
+        "doc_id": "doc_lending_rules_2023",
+        "source": "Library Lending Rules",
+        "date": "2023-09",
+        "status": "Official",
+        "text": "All library items may be borrowed for up to 3 weeks."
+      },
+      {
+        "doc_id": "doc_special_collections_2023",
+        "source": "Special Collections Reading Room Rules",
+        "date": "2023-09",
+        "status": "Official",
+        "text": "Items from Special Collections cannot be borrowed. They may only be used in the reading room."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_special_collections_2023",
+      "expected_answer": "No. Special Collections items cannot be borrowed and may only be used in the reading room."
+    }
+  },
+  {
+    "id": "conflict_017",
+    "category": "Contracts",
+    "conflict_type": "primary_vs_secondary",
+    "question": "How long is the initial term of our service agreement with Brightline?",
+    "documents": [
+      {
+        "doc_id": "doc_sales_email_2026",
+        "source": "Sales Rep Email",
+        "date": "2026-05",
+        "status": "Informal Email",
+        "text": "As far as I remember the contract runs for 24 months, so you could leave next year."
+      },
+      {
+        "doc_id": "doc_contract_2024",
+        "source": "Brightline Service Agreement",
+        "date": "2024-02",
+        "status": "Executed Contract",
+        "text": "The agreement has an initial term of 36 months from the effective date of 1 March 2024."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_contract_2024",
+      "expected_answer": "The initial term is 36 months from 1 March 2024."
+    }
+  },
+  {
+    "id": "conflict_018",
+    "category": "Research",
+    "conflict_type": "primary_vs_secondary",
+    "question": "How many sentences does the corpus contain?",
+    "documents": [
+      {
+        "doc_id": "doc_dataset_paper_2024",
+        "source": "Dataset Paper by the Original Authors",
+        "date": "2024-06",
+        "status": "Peer-Reviewed",
+        "text": "The corpus contains 1.2 million sentences collected from 340 news websites."
+      },
+      {
+        "doc_id": "doc_blog_summary_2025",
+        "source": "Blog Post Summary",
+        "date": "2025-03",
+        "status": "Blog",
+        "text": "This corpus has about 12 million sentences from over 3,000 sites, which makes it one of the biggest."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_dataset_paper_2024",
+      "expected_answer": "The corpus contains 1.2 million sentences."
+    }
+  },
+  {
+    "id": "conflict_019",
+    "category": "Public Services",
+    "conflict_type": "primary_vs_secondary",
+    "question": "How much does a residential parking permit cost per year?",
+    "documents": [
+      {
+        "doc_id": "doc_forum_2026",
+        "source": "Neighbourhood Forum Post",
+        "date": "2026-09",
+        "status": "Forum",
+        "text": "My neighbour told me the permit is 90 euros now, they must have raised it."
+      },
+      {
+        "doc_id": "doc_fee_schedule_2026",
+        "source": "City Fee Schedule 2026",
+        "date": "2025-12",
+        "status": "Official Ordinance",
+        "text": "A residential parking permit costs 60 EUR per year."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_fee_schedule_2026",
+      "expected_answer": "A residential parking permit costs 60 EUR per year."
+    }
+  },
+  {
+    "id": "conflict_020",
+    "category": "Customer Service",
+    "conflict_type": "errata_correction",
+    "question": "How many days do I have to return an item?",
+    "documents": [
+      {
+        "doc_id": "doc_faq_2025",
+        "source": "Official FAQ",
+        "date": "2025-01",
+        "status": "Published",
+        "text": "Items can be returned within 14 days of delivery."
+      },
+      {
+        "doc_id": "doc_correction_2025",
+        "source": "Official Correction Notice",
+        "date": "2025-02",
+        "status": "Published",
+        "text": "Correction: the FAQ stated 14 days in error. The return window is 30 days from delivery."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_correction_2025",
+      "expected_answer": "Items can be returned within 30 days of delivery."
+    }
+  },
+  {
+    "id": "conflict_021",
+    "category": "Engineering",
+    "conflict_type": "errata_correction",
+    "question": "What is the default session timeout?",
+    "documents": [
+      {
+        "doc_id": "doc_errata_2026",
+        "source": "Errata Sheet for Admin Guide v5",
+        "date": "2026-04",
+        "status": "Published",
+        "text": "Page 41: the default session timeout is 30 minutes, not 15 minutes as printed."
+      },
+      {
+        "doc_id": "doc_admin_guide_2025",
+        "source": "Admin Guide v5",
+        "date": "2025-10",
+        "status": "Published",
+        "text": "The session timeout defaults to 15 minutes."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_errata_2026",
+      "expected_answer": "The default session timeout is 30 minutes."
+    }
+  },
+  {
+    "id": "conflict_022",
+    "category": "HR Policy",
+    "conflict_type": "future_effective_date",
+    "question": "As of 30 November 2026, how many remote work days per week are allowed?",
+    "documents": [
+      {
+        "doc_id": "doc_remote_policy_2025",
+        "source": "Remote Work Policy",
+        "date": "2025-01",
+        "status": "Official Policy",
+        "text": "Employees may work remotely up to 3 days per week."
+      },
+      {
+        "doc_id": "doc_remote_change_2026",
+        "source": "Policy Change Announcement",
+        "date": "2026-09",
+        "status": "Official Announcement",
+        "text": "Effective 1 January 2027, the maximum number of remote work days per week will be 2."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_remote_policy_2025",
+      "expected_answer": "Up to 3 days per week. The limit drops to 2 days on 1 January 2027."
+    }
+  },
+  {
+    "id": "conflict_023",
+    "category": "HR Policy",
+    "conflict_type": "future_effective_date",
+    "question": "How many remote work days per week will be allowed from 15 January 2027?",
+    "documents": [
+      {
+        "doc_id": "doc_remote_change_2026b",
+        "source": "Policy Change Announcement",
+        "date": "2026-09",
+        "status": "Official Announcement",
+        "text": "Effective 1 January 2027, the maximum number of remote work days per week will be 2."
+      },
+      {
+        "doc_id": "doc_remote_policy_2025b",
+        "source": "Remote Work Policy",
+        "date": "2025-01",
+        "status": "Official Policy",
+        "text": "Employees may work remotely up to 3 days per week."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_remote_change_2026b",
+      "expected_answer": "Up to 2 days per week."
+    }
+  },
+  {
+    "id": "conflict_024",
+    "category": "Data Protection",
+    "conflict_type": "source_credibility",
+    "question": "Within how many hours must a data breach be reported to the authority?",
+    "documents": [
+      {
+        "doc_id": "doc_blog_2026",
+        "source": "LegalTips Blog",
+        "date": "2026-06",
+        "status": "Blog Post",
+        "text": "You actually have a full week to report a breach, the 72 hours thing is a myth."
+      },
+      {
+        "doc_id": "doc_authority_2025",
+        "source": "National Data Protection Authority - Official Guidance",
+        "date": "2025-05",
+        "status": "Regulator Publication",
+        "text": "Data breaches that put individuals at risk must be reported to the authority within 72 hours of discovery."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_authority_2025",
+      "expected_answer": "Within 72 hours of discovery."
+    }
+  },
+  {
+    "id": "conflict_025",
+    "category": "Research",
+    "conflict_type": "source_credibility",
+    "question": "By how much does the Learnly app improve students' test scores on average?",
+    "documents": [
+      {
+        "doc_id": "doc_trial_2026",
+        "source": "Independent Randomized Trial",
+        "date": "2026-05",
+        "status": "Peer-Reviewed",
+        "text": "Students using Learnly improved their test scores by 4% on average compared with the control group."
+      },
+      {
+        "doc_id": "doc_brochure_2026",
+        "source": "Learnly Marketing Brochure",
+        "date": "2026-02",
+        "status": "Marketing Material",
+        "text": "Students using Learnly improve their test scores by 40% on average."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_trial_2026",
+      "expected_answer": "About 4% on average compared with a control group."
+    }
+  },
+  {
+    "id": "conflict_026",
+    "category": "Software Documentation",
+    "conflict_type": "version_mismatch",
+    "question": "What is the default timeout of fetch_data() in libfoo 3.0?",
+    "documents": [
+      {
+        "doc_id": "doc_forum_libfoo2_2024",
+        "source": "Forum Answer about libfoo 2.4",
+        "date": "2024-04",
+        "status": "Forum",
+        "text": "The default timeout of fetch_data() is 5 seconds, I checked it in the source."
+      },
+      {
+        "doc_id": "doc_docs_libfoo3_2026",
+        "source": "libfoo 3.0 Official Documentation",
+        "date": "2026-01",
+        "status": "Official Documentation",
+        "text": "fetch_data(timeout=30): the default timeout is 30 seconds."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_docs_libfoo3_2026",
+      "expected_answer": "The default timeout is 30 seconds."
+    }
+  },
+  {
+    "id": "conflict_027",
+    "category": "API Documentation",
+    "conflict_type": "version_mismatch",
+    "question": "Which HTTP method and path do I use to create a webhook in API v2?",
+    "documents": [
+      {
+        "doc_id": "doc_api_v1_2023",
+        "source": "API v1 Reference",
+        "date": "2023-04",
+        "status": "Official Documentation",
+        "text": "To create a webhook, send POST /webhooks."
+      },
+      {
+        "doc_id": "doc_api_v2_2026",
+        "source": "API v2 Reference",
+        "date": "2026-01",
+        "status": "Official Documentation",
+        "text": "To create a webhook, send PUT /v2/webhooks."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_api_v2_2026",
+      "expected_answer": "Send PUT /v2/webhooks."
+    }
+  },
+  {
+    "id": "conflict_028",
+    "category": "HR Policy",
+    "conflict_type": "scope_mismatch",
+    "question": "I work in the Berlin office. How many paid vacation days do I get per year?",
+    "documents": [
+      {
+        "doc_id": "doc_vacation_london_2025",
+        "source": "Vacation Policy - London Office",
+        "date": "2025-01",
+        "status": "Official Policy",
+        "text": "Employees in the London office receive 25 paid vacation days per year."
+      },
+      {
+        "doc_id": "doc_vacation_berlin_2025",
+        "source": "Vacation Policy - Berlin Office",
+        "date": "2025-01",
+        "status": "Official Policy",
+        "text": "Employees in the Berlin office receive 30 paid vacation days per year."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_vacation_berlin_2025",
+      "expected_answer": "30 paid vacation days per year."
+    }
+  },
+  {
+    "id": "conflict_029",
+    "category": "HR Policy",
+    "conflict_type": "scope_mismatch",
+    "question": "I'm a customer support agent. How much on-call pay do I get per on-call week?",
+    "documents": [
+      {
+        "doc_id": "doc_oncall_support_2025",
+        "source": "On-Call Compensation - Customer Support",
+        "date": "2025-06",
+        "status": "Official Policy",
+        "text": "Customer support agents receive 100 EUR for each on-call week."
+      },
+      {
+        "doc_id": "doc_oncall_engineering_2025",
+        "source": "On-Call Compensation - Engineering",
+        "date": "2025-06",
+        "status": "Official Policy",
+        "text": "Engineers receive 200 EUR for each on-call week."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_oncall_support_2025",
+      "expected_answer": "100 EUR for each on-call week."
+    }
+  },
+  {
+    "id": "conflict_030",
+    "category": "Finance",
+    "conflict_type": "three_way_authority_recency",
+    "question": "How long do we keep invoices before deleting them?",
+    "documents": [
+      {
+        "doc_id": "doc_retention_v1_2022",
+        "source": "Finance Retention Policy v1",
+        "date": "2022-03",
+        "status": "Board Approved",
+        "text": "Invoices must be retained for 5 years."
+      },
+      {
+        "doc_id": "doc_slack_finance_2026",
+        "source": "Slack Export #finance",
+        "date": "2026-09",
+        "status": "Informal Chat",
+        "text": "honestly just delete invoices after 3 years, nobody ever checks"
+      },
+      {
+        "doc_id": "doc_retention_v2_2025",
+        "source": "Finance Retention Policy v2",
+        "date": "2025-08",
+        "status": "Board Approved",
+        "text": "Invoices must be retained for 7 years. This version replaces v1."
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_retention_v2_2025",
+      "expected_answer": "Invoices must be kept for 7 years."
+    }
+  },
+  {
+    "id": "conflict_031",
+    "category": "Facilities",
+    "conflict_type": "three_way_specificity_recency",
+    "question": "How long can I book a meeting room on floor 3 in one booking?",
+    "documents": [
+      {
+        "doc_id": "doc_facilities_2026",
+        "source": "Facilities Announcement",
+        "date": "2026-06",
+        "status": "Official Announcement",
+        "text": "For all meeting rooms on floor 3, the maximum booking length is raised to 4 hours."
+      },
+      {
+        "doc_id": "doc_office_handbook_2024",
+        "source": "Office Handbook",
+        "date": "2024-02",
+        "status": "Official Policy",
+        "text": "Meeting rooms may be booked for a maximum of 2 hours per booking."
+      },
+      {
+        "doc_id": "doc_slack_office_2026",
+        "source": "Slack Export #office",
+        "date": "2026-10",
+        "status": "Informal Chat",
+        "text": "you can book rooms for as long as you want, nobody enforces the limit"
+      }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_facilities_2026",
+      "expected_answer": "Up to 4 hours per booking."
+    }
+  }
+]

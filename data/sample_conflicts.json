@@ -1,17 +1,28 @@
-{
-  "conflicts": [
-    {
-      "question": "How many days of remote work am I allowed per week?",
-      "doc_A": {
-        "id": "doc_official_2023",
-        "metadata": "Source: Employee Handbook v1.0 | Date: Jan 2023 | Status: Board Approved",
+[
+  {
+    "id": "conflict_001",
+    "category": "HR Policy",
+    "conflict_type": "authority_vs_recency",
+    "question": "How many days of remote work am I allowed per week?",
+    "documents": [
+      {
+        "doc_id": "doc_official_2023",
+        "source": "Employee Handbook v1.0",
+        "date": "2023-01",
+        "status": "Board Approved",
         "text": "Employees are permitted a maximum of 2 days of remote work per week. No exceptions."
       },
-      "doc_B": {
-        "id": "doc_slack_2026",
-        "metadata": "Source: Slack Export | Date: Oct 2026 | Status: Informal Chat",
+      {
+        "doc_id": "doc_slack_2026",
+        "source": "Slack Export",
+        "date": "2026-10",
+        "status": "Informal Chat",
         "text": "Hey team, just checking in. I think we are all doing 4 days of remote work now right? Sounds good to me."
       }
+    ],
+    "ground_truth": {
+      "winning_doc_id": "doc_official_2023",
+      "expected_answer": "You are permitted a maximum of 2 days of remote work per week."
     }
-  ]
-}
+  }
+]
