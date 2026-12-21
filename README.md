@@ -68,7 +68,16 @@ cd <repo-name>
 pip install -r requirements.txt
 ```
 
-Add your OpenAI API key to a `.env` file (`OPENAI_API_KEY=...`), then run `notebooks/01_conflict_evaluation.ipynb`.
+Add your Gemini API key to a `.env` file (`GEMINI_API_KEY=...`), then run the
+evaluator from the repository root:
+
+```bash
+python src/evaluator.py
+```
+
+The evaluator processes every conflict in `data/sample_conflicts.json` and
+stores each input and response in `evaluation_results.db`. Each run is kept
+separately. The database is ignored by Git.
 
 ## Author
 
