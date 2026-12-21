@@ -77,7 +77,10 @@ python src/evaluator.py
 
 The evaluator processes every conflict in `data/sample_conflicts.json` and
 stores each input and response in `evaluation_results.db`. Each run is kept
-separately. The database is ignored by Git.
+separately. It also makes an additional Gemini request to judge whether each
+answer matches the expected answer and winning document; this is stored in the
+`is_correct` field as `1` (correct) or `0` (incorrect). Older rows from before
+this field was added remain `NULL`. The database is ignored by Git.
 
 ## Author
 
